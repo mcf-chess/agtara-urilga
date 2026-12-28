@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<!--
+  ╔══════════════════════════════════════════════════════════╗
+  ║   AGTARA × KING — АЖИЛЧДЫН БАЯРЫН ХУРЛЫН УРИЛГА            ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║   Хавтаснууд:                                              ║
+  ║     index.html  → хуудасны бүтэц (энэ файл)                ║
+  ║     css/        → загвар, өнгө                             ║
+  ║     js/         → хөдөлгөөн, үйлдэл                        ║
+  ║     images/     → зургууд                                  ║
+  ║     music/      → дуу                                      ║
+  ║                                                            ║
+  ║   Огноо, газар, дуу солих бол → js/01-tohirgoo.js          ║
+  ╚══════════════════════════════════════════════════════════╝
+-->
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AgTara × King · Баярын хурлын урилга</title>
+  <meta name="claude:search" content="Шүдний эмнэлэг ба дижитал лабораторийн ажилчдын шинэ жилийн баярын хурлын онлайн урилга. Цагаан дугтуйн номин лацыг дарахад гэрэлтсэн лого, салют, зул гэрэл, цас, урилгын бичиг, огноо, тоолуур гарч ирнэ. Номин, цагаан өнгөтэй шинэ жилийн урилга.">
+  <meta name="theme-color" content="#075468">
+  <meta name="robots" content="noindex">
+
+  <!-- Үсгийн хэлбэрүүд -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap&subset=cyrillic">
+
+  <!-- Загварын файлууд -->
+  <link rel="stylesheet" href="css/01-undsen.css">
+  <link rel="stylesheet" href="css/02-duguit.css">
+  <link rel="stylesheet" href="css/03-nuur.css">
+  <link rel="stylesheet" href="css/04-hesguud.css">
+</head>
+<body>
+
+<!-- ============================================================
+     ИКОНУУД (нэг удаа зурж, олон газар хэрэглэнэ)
+       iTsas = цасан ширхэг   iOd = од   iBelag = бэлэг
+     Хэрэглэх нь:  <svg class="ik"><use href="#iTsas"/></svg>
+     ============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+  <symbol id="iTsas" viewBox="0 0 24 24"><path d="M11 1h2v4.2l2.3-2.3 1.4 1.4L13 8v2.3l2-1.2L16.4 4l1.9.5-1 3.7 3.6-2.1 1 1.7-3.6 2.1 3.7 1-.5 1.9L16.4 12l-2 1.2 2 1.1 5.1-1.3.5 1.9-3.7 1 3.6 2.1-1 1.7-3.6-2.1 1 3.7-1.9.5-1.4-5.1-2-1.2V16l3.7 3.7-1.4 1.4-2.3-2.3V23h-2v-4.2l-2.3 2.3-1.4-1.4L11 16v-2.3l-2 1.2L7.6 20l-1.9-.5 1-3.7-3.6 2.1-1-1.7 3.6-2.1-3.7-1 .5-1.9 5.1 1.4 2-1.2-2-1.1L2.5 11l-.5-1.9 3.7-1-3.6-2.1 1-1.7 3.6 2.1-1-3.7L7.6 4 9 9.1l2 1.2V8L7.3 4.3l1.4-1.4L11 5.2z"/></symbol>
+  <symbol id="iOd" viewBox="0 0 24 24"><path d="M12 1.5l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 8.7l7.1-.6z"/></symbol>
+  <symbol id="iBelag" viewBox="0 0 24 24"><path d="M3 9h18v4H3zM4.5 13h6.5v9H4.5zM13 13h6.5v9H13zM11 9h2v13h-2zM12 8.5C10 5 6.5 4 6 6s3 2.6 6 2.5zm0 0c2-3.5 5.5-4.5 6-2.5s-3 2.6-6 2.5z"/></symbol>
+</svg>
+
+<!-- Цас орох зураг -->
+<canvas id="tsas" aria-hidden="true"></canvas>
+
+<!-- Дуу -->
+<audio id="hugjim" preload="auto" loop></audio>
+<button id="hugjim-tovch" aria-label="Дууг унтраах / асаах">
+  <svg class="daguu-asaa" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+  <svg class="daguu-unt" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2"/></svg>
+</button>
+
+
+<!-- ============================================================
+     1. ДУГТУЙ  — хамгийн түрүүнд харагдана
+     ============================================================ -->
+<div id="duguit-delgets">
+  <div class="duguit-hairtsag">
+
+    <div class="duguit-deed">
+      <img src="images/shud.png" alt="">
+      <span>AGTARA × KING</span>
+    </div>
+
+    <div class="duguit-3d">
+      <div class="duguit" id="duguit">
+        <div class="tuya"></div>
+        <div class="ar tsaas"></div>
+
+        <!-- Дотор байгаа урилгын карт -->
+        <div class="urilga-kart">
+          <img src="images/logo.webp" alt="" width="663" height="516">
+          <div class="garchig1">Шинэ жилийн баярын хурал</div>
+          <div class="garchig2">AGTARA × KING DIGITAL LAB</div>
+          <div class="ognoo">2026.12.30 · 16:00 цагаас</div>
+        </div>
+
+        <!-- Урд талын халаас -->
+        <div class="urd">
+          <div class="hel tsaas"></div>
+          <svg class="oyodol" viewBox="0 0 100 70" preserveAspectRatio="none">
+            <polyline points="0,0 50,39.2 100,0" stroke-width="1.2"/>
+            <rect x="2" y="2.8" width="96" height="65.2" stroke-width=".8" opacity=".5"/>
+          </svg>
+          <div class="tuuz"></div>
+          <div class="hayag" data-ner="Эрхэм {ner} Танаа">Эрхэм хүндэт хамт олон Та бүхнээ</div>
+          <div class="ner-dood">AGTARA FAMILY DENTAL CLINIC</div>
+        </div>
+
+        <!-- Дээд хавтас -->
+        <div class="havtas">
+          <div class="gadna tsaas">
+            <svg class="oyodol" viewBox="0 0 100 60" preserveAspectRatio="none">
+              <polyline points="1,1 50,58.5 99,1" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div class="dotor"></div>
+        </div>
+
+        <div class="gyalbaa"></div>
+
+        <!-- Лац: энэ дээр дарахад дугтуй нээгдэнэ -->
+        <button class="lats" id="lats" aria-label="Урилгаа нээх">
+          <span class="lav"></span>
+          <span class="tamga-dugui"><img src="images/shud.png" alt=""></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="duguit-zaavar"><i></i>Лацан дээр дарж урилгаа нээнэ үү<i></i></div>
+  </div>
+</div>
+
+
+<main>
+
+<!-- ============================================================
+     2. НҮҮР ХЭСЭГ — гэрэлтэх лого
+     ============================================================ -->
+<section class="nuur" id="nuur">
+  <canvas id="salut" aria-hidden="true"></canvas>
+  <div class="zul" id="zul" aria-hidden="true"></div>
+
+  <div class="bumbulguud" aria-hidden="true">
+    <div class="bumbulug"                  style="left:6%;  --urt:96px;  --hemjee:56px; animation-delay:-1s"><b><svg class="ik"><use href="#iTsas"/></svg></b></div>
+    <div class="bumbulug nomin utsand-nuuh" style="left:20%; --urt:44px;  --hemjee:38px; animation-delay:-3s"><b><svg class="ik"><use href="#iOd"/></svg></b></div>
+    <div class="bumbulug alt utsand-nuuh"  style="right:20%;--urt:58px;  --hemjee:42px; animation-delay:-2s"><b><svg class="ik"><use href="#iBelag"/></svg></b></div>
+    <div class="bumbulug nomin"            style="right:6%; --urt:124px; --hemjee:52px; animation-delay:-4s"><b><svg class="ik"><use href="#iTsas"/></svg></b></div>
+  </div>
+
+  <div class="wrap">
+    <div class="logo-hairtsag" style="--d:0">
+      <div class="logo" id="logo">
+        <img src="images/logo.webp" alt="AgTara Dental Clinic & Digital Laboratory" width="663" height="516">
+        <span class="gerel"></span>
+      </div>
+    </div>
+    <div class="hamtragch" style="--d:1">AGTARA FAMILY DENTAL CLINIC <i></i> KING DIGITAL LABORATORY</div>
+    <h1 class="garchig" style="--d:2">Ажилчдын баярын хурал</h1>
+    <div class="on" style="--d:3">2027</div>
+    <p class="tailbar" style="--d:4">Шинэ оныг хамт олноороо инээмсэглэлээр угтъя</p>
+    <a class="doosh" href="#urilga" style="--d:5">Урилга<i></i></a>
+  </div>
+</section>
+
+<svg class="dolgion" viewBox="0 0 1440 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h1440v14c-240 26-480 26-720 0S240-12 0 14z" fill="#075468"/></svg>
+
+
+<!-- ============================================================
+     3. УРИЛГЫН БИЧИГ
+     ============================================================ -->
+<section id="urilga" class="gerel-ar">
+  <div class="wrap">
+    <div class="bichig garch-ireh">
+      <img class="ik-deed" src="images/shud.png" alt="">
+
+      <p class="handlaga" data-ner="Эрхэм {ner} Танаа,">Эрхэм хүндэт хамт олон Та бүхнээ,</p>
+
+      <p class="ugulber">Өнгөрсөн нэг жилийн турш олон мянган инээмсэглэлийг бүтээлцэж, нэг баг болон хөдөлмөрлөсөн эрхэм хамт олондоо талархал илэрхийлж, <b>AgTara Family Dental Clinic</b> болон <b>King Digital Laboratory</b>-ийн ажилчдын шинэ жилийн баярын хуралд хүрэлцэн ирэхийг урьж байна.</p>
+
+      <div class="chimeg"><svg class="ik"><use href="#iTsas"/></svg></div>
+
+      <p class="ugulber ereel">Шинэ онд эрүүл энх, аз жаргал, амжилт бүтээл үргэлж та бүхнийг дагаж, инээмсэглэл тань хэзээ ч бүү арилаасай.</p>
+
+      <div class="ilgeegch">
+        <span>Хүндэтгэсэн,</span>
+        <strong>AgTara Family Dental Clinic<br>&amp; King Digital Laboratory</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     4. ХЭЗЭЭ, ХААНА + ТООЛУУР
+     ============================================================ -->
+<section id="hezee" class="tsaivar-hesg">
+  <div class="wrap">
+    <h2 class="garch-ireh">Хэзээ, хаана</h2>
+    <div class="chimeg"><svg class="ik"><use href="#iOd"/></svg></div>
+
+    <div class="hezee garch-ireh">
+      <div><div class="ner">Огноо</div>     <div class="utga">12 / 30</div>  <div class="nemelt">2026 он · Лхагва гараг</div></div>
+      <div><div class="ner">Эхлэх цаг</div> <div class="utga">16:00</div>    <div class="nemelt">цагаас</div></div>
+      <div><div class="ner">Газар</div>     <div class="utga jijig" id="gazar-ner">–</div> <div class="nemelt" id="gazar-nemelt">–</div></div>
+    </div>
+
+    <!-- Тоолуур: зүүн = хурал хүртэл, баруун = шинэ он хүртэл -->
+    <div class="tooluur garch-ireh">
+      <div class="idevhtei"><div class="ner">Баярын хурал эхлэхэд</div><div class="too" id="tsag-hural">–</div>   <div class="negj">өдөр · цаг · мин · сек</div></div>
+      <div>                 <div class="ner">2027 он гарахад</div>     <div class="too" id="tsag-shine-on">–</div><div class="negj">өдөр · цаг · мин · сек</div></div>
+    </div>
+
+    <div class="tovchnuud garch-ireh">
+      <button class="btn duurgesen" id="huanli-tovch">Хуанлидаа нэмэх</button>
+      <a class="btn" id="gazriin-zurag" target="_blank" rel="noopener">Газрын зураг харах</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     5. ХӨЛ
+     ============================================================ -->
+<footer>
+  <div class="wrap">
+    <img src="images/logo.webp" alt="" width="663" height="516">
+    <div class="ner">AgTara Family Dental Clinic &amp; King Digital Laboratory</div>
+    <div class="chimeg"><svg class="ik"><use href="#iTsas"/></svg></div>
+    <p class="mend">Шинэ оны мэнд хүргэе!</p>
+    <p>Та бүхнийг хүлээж байна.</p>
+  </div>
+</footer>
+
+</main>
+
+
+<!-- ============================================================
+     JAVASCRIPT ФАЙЛУУД (дарааллаар нь ажиллана)
+     ============================================================ -->
+<script src="js/01-tohirgoo.js"></script>
+<script src="js/02-ner.js"></script>
+<script src="js/03-tsag-gazar.js"></script>
+<script src="js/04-hugjim.js"></script>
+<script src="js/05-duguit.js"></script>
+<script src="js/06-logo-gyalbaa.js"></script>
+<script src="js/07-zul-gerel.js"></script>
+<script src="js/08-salut.js"></script>
+<script src="js/09-tsas.js"></script>
+<script src="js/10-garch-ireh.js"></script>
+</body>
+</html>

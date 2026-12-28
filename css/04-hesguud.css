@@ -1,0 +1,78 @@
+/* =====================================================================
+   04. ДООД ХЭСГҮҮД
+   Урилгын бичиг → Хэзээ, хаана → Хөл
+   ===================================================================== */
+
+/* ---------- 1. Урилгын бичиг ---------- */
+.bichig {
+  position: relative; max-width: 720px; margin: 0 auto; text-align: center;
+  padding: clamp(40px, 6vw, 68px) clamp(22px, 6vw, 64px);
+  background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(255,255,255,.04));
+  border: 1px solid var(--shugam); border-radius: 18px;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 30px 80px rgba(0,30,40,.35);
+}
+.bichig .ik-deed { width: 64px; height: auto; margin: 0 auto 18px; opacity: .95; }
+.bichig .handlaga { font: italic 600 clamp(24px, 3.6vw, 32px) var(--useg-garchig); color: var(--tsagaan); margin: 0 0 18px; }
+.bichig .ugulber { font: 500 clamp(19px, 2.3vw, 22px)/1.6 var(--useg-garchig); margin: 0 auto; max-width: 560px; }
+.bichig .ugulber b { color: var(--tsagaan); font-weight: 700; }
+.bichig .ereel { font-style: italic; color: var(--buudeg); }
+.bichig .ilgeegch { margin-top: 36px; display: grid; justify-items: center; gap: 4px; }
+.bichig .ilgeegch span { font: italic 500 20px var(--useg-garchig); }
+.bichig .ilgeegch strong { font: 700 clamp(19px, 2.8vw, 24px)/1.25 var(--useg-garchig); color: var(--tsagaan); }
+
+/* ---------- 2. Хэзээ, хаана ---------- */
+.hezee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.hezee > div {
+  padding: 28px 14px; text-align: center; border-radius: 16px;
+  background: rgba(255,255,255,.07); border: 1px solid var(--shugam);
+}
+.hezee .ner { font-size: 13px; color: var(--buudeg); }
+.hezee .utga { font: 600 clamp(32px, 5vw, 48px)/1.1 var(--useg-garchig); color: var(--tsagaan); margin: 6px 0 2px; }
+.hezee .utga.jijig { font-size: clamp(24px, 3.6vw, 32px); }
+.hezee .nemelt { font: italic 500 19px var(--useg-garchig); color: var(--tsaivar); }
+
+/* тоолуур */
+.tooluur { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 640px; margin: 40px auto 0; }
+.tooluur > div {
+  text-align: center; padding: 18px 10px 16px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(3,47,59,.75), rgba(3,47,59,.45));
+  border: 1px solid rgba(191,238,246,.35);
+}
+.tooluur > div.idevhtei { border-color: var(--tsenher); box-shadow: 0 0 0 1px var(--tsenher), 0 0 24px rgba(34,195,220,.3); }
+.tooluur .ner { font-size: 13px; color: var(--buudeg); }
+.tooluur .too { font: 600 clamp(28px, 5.5vw, 42px)/1.1 var(--useg-engiin); color: var(--tsagaan); font-variant-numeric: tabular-nums; margin: 6px 0 2px; text-shadow: 0 0 18px rgba(120,225,245,.45); }
+.tooluur .negj { font-size: 12px; color: var(--buudeg); }
+
+.tovchnuud { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+
+/* ---------- 3. Хөл ---------- */
+footer { padding: 56px 0 64px; text-align: center; background: var(--nomin-har); }
+footer img { width: 120px; height: auto; margin: 0 auto 14px; opacity: .9; }
+footer .ner { font: 700 22px var(--useg-garchig); color: var(--tsagaan); }
+footer p { margin: 6px 0; color: var(--buudeg); font-size: 14px; }
+footer .mend { font: italic 600 26px var(--useg-garchig); color: var(--tsagaan); }
+
+/* ---------- 4. Хөгжмийн товч ---------- */
+#hugjim-tovch {
+  position: fixed; right: 18px; bottom: 18px; z-index: 40;
+  width: 48px; height: 48px; border-radius: 50%;
+  display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--tsaivar); background: rgba(3,47,59,.85); color: var(--tsagaan);
+  box-shadow: 0 8px 24px rgba(0,0,0,.4);
+  opacity: 0; transform: scale(.6); pointer-events: none;
+  transition: opacity .6s, transform .6s var(--zuulun);
+}
+#hugjim-tovch.haragdana { opacity: 1; transform: none; pointer-events: auto; }
+#hugjim-tovch svg { width: 20px; height: 20px; fill: currentColor; }
+#hugjim-tovch .daguu-unt { display: none; }
+#hugjim-tovch.unt .daguu-asaa { display: none; }
+#hugjim-tovch.unt .daguu-unt { display: block; }
+#hugjim-tovch:not(.unt)::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid var(--tsaivar); animation: tsohilt 1.8s ease-out infinite; }
+@keyframes tsohilt { to { transform: scale(1.5); opacity: 0; } }
+
+/* ---------- 5. Жижиг утсанд ---------- */
+@media (max-width: 640px) {
+  .hezee { grid-template-columns: 1fr; }
+  .tooluur { gap: 8px; }
+}
